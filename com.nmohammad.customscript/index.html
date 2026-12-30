@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Script</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./lib/CSInterface.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Fixed Header Sections -->
+        <header id="topHeader">
+            <section class="ae-panel">
+                <div class="ae-panel-title">Active Script</div>
+                <div class="row row-gap">
+                    <select id="ddlScript" class="ae-select flex-1"></select>
+                    <button id="btnInfo" type="button" class="ae-circle-btn" title="Show script path and AppData storage details">?</button>
+                </div>
+                <div class="row row-gap mt-4">
+                    <button id="btnAddScript" type="button" class="ae-btn">+ Add Script</button>
+                    <button id="btnDelScript" type="button" class="ae-btn">Delete</button>
+                    <button id="btnRunScript" type="button" class="ae-btn ae-btn-run">Run Script</button>
+                </div>
+            </section>
+
+            <section class="ae-panel mt-6">
+                <div class="ae-panel-title">Comp Groups (Independent Instances)</div>
+                <div class="row row-gap">
+                    <select id="ddlGroup" class="ae-select flex-1"></select>
+                    <button id="btnRefresh" type="button" class="ae-btn">Refresh</button>
+                </div>
+            </section>
+
+            <!-- Sticky Action Bar (stays visible regardless of scroll position) -->
+            <div id="stickyActionBar" class="actions-bar mt-6 hidden"></div>
+        </header>
+
+        <!-- Scrollable Settings Region (Native Mouse-Wheel & Scrollbar) -->
+        <main id="settingsScroll"></main>
+
+        <!-- Fixed Status Footer -->
+        <footer id="statusBar">Ready.</footer>
+    </div>
+
+    <!-- Custom In-Panel Dark Modal for Info / Delete Confirmation -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div id="modalTitle" class="modal-title">Info</div>
+            <div id="modalMessage" class="modal-message"></div>
+            <div id="modalActions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <!-- Font & Weight Picker Card Modal -->
+    <div id="fontModalOverlay" class="modal-overlay hidden">
+        <div class="modal-box modal-box-font">
+            <div class="modal-title">Select Font & Weight</div>
+            <input id="fontSearchInput" type="text" class="ae-input font-search" placeholder="Search font family..." />
+            <div id="fontFamilyCount" class="font-sub">Installed fonts:</div>
+            <div id="fontFamilyList" class="font-fam-list"></div>
+            <div class="form-row mt-6">
+                <div class="font-weight-lbl">Weight:</div>
+                <select id="fontWeightSelect" class="ae-select flex-1"></select>
+            </div>
+            <div class="modal-actions mt-8">
+                <button id="btnFontCancel" type="button" class="ae-btn">Cancel</button>
+                <button id="btnFontApply" type="button" class="ae-btn ae-btn-primary">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+:root {
+    --bg-main: #232323;
+    --bg-panel: #262626;
+    --bg-input: #1b1b1b;
+    --bg-btn: #323232;
+    --bg-btn-hover: #3d3d3d;
+    --border-subtle: #3a3a3a;
+    --border-control: #4a4a4a;
+    --text-main: #dcdcdc;
+    --text-muted: #9e9e9e;
+    --accent-blue: #3da1ff;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+}
+
+#topHeader {
+    flex-shrink: 0;
+}
+
+#settingsScroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: 6px;
+    padding-right: 4px;
+}
+
+/* Smooth Dark Scrollbar */
+#settingsScroll::-webkit-scrollbar,
+.font-fam-list::-webkit-scrollbar {
+    width: 10px;
+}
+#settingsScroll::-webkit-scrollbar-track,
+.font-fam-list::-webkit-scrollbar-track {
+    background: #1d1d1d;
+    border-radius: 5px;
+}
+#settingsScroll::-webkit-scrollbar-thumb,
+.font-fam-list::-webkit-scrollbar-thumb {
+    background: #484848;
+    border-radius: 5px;
+    border: 2px solid #1d1d1d;
+}
+#settingsScroll::-webkit-scrollbar-thumb:hover,
+.font-fam-list::-webkit-scrollbar-thumb:hover {
+    background: #606060;
+}
+
+#statusBar {
+    flex-shrink: 0;
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1px solid #333;
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* AE Panel Box */
+.ae-panel {
+    position: relative;
+    width: 100%;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    padding: 12px 8px 8px 8px;
+    margin-top: 6px;
+}
+
+#topHeader .ae-panel:first-child {
+    margin-top: 4px;
+}
+
+.ae-panel-title {
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    background: var(--bg-main);
+    padding: 0 5px;
+    font-size: 11px;
+    color: #b8b8b8;
+    max-width: calc(100% - 16px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.row-gap {
+    gap: 5px;
+}
+
+.mt-4 { margin-top: 5px; }
+.mt-6 { margin-top: 8px; }
+.mt-8 { margin-top: 10px; }
+.flex-1 { flex: 1; min-width: 0; }
+.hidden { display: none !important; }
+
+/* Controls */
+.ae-select,
+.ae-input {
+    height: 24px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-control);
+    border-radius: 2px;
+    padding: 0 6px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    user-select: text;
+}
+
+.ae-select:focus,
+.ae-input:focus {
+    border-color: var(--accent-blue);
+}
+
+.ae-select {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ae-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0 10px;
+    background: var(--bg-btn);
+    color: var(--text-main);
+    border: 1px solid var(--border-control);
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ae-btn:hover:not(:disabled) {
+    background: var(--bg-btn-hover);
+    border-color: #666;
+}
+
+.ae-btn:active:not(:disabled) {
+    background: #282828;
+}
+
+.ae-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.ae-btn-primary {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.ae-btn-run.is-pending {
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.ae-btn-run.is-pending:hover:not(:disabled) {
+    color: #68b8ff;
+    border-color: #68b8ff;
+}
+
+.ae-circle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg-btn);
+    color: var(--text-main);
+    border: 1px solid #6a6a6a;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.ae-circle-btn:hover {
+    background: #444;
+}
+
+.ae-btn-sm {
+    height: 24px;
+    padding: 0 7px;
+}
+
+.ae-btn-icon {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+}
+
+/* Font Picker Trigger Button per line */
+.ae-font-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    height: 24px;
+    width: 132px;
+    padding: 0 7px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-control);
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.ae-font-btn:hover {
+    border-color: #777;
+    background: #222;
+}
+.ae-font-btn-lbl {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    text-align: left;
+}
+.ae-font-btn-caret {
+    font-size: 10px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+/* Sticky Actions Bar */
+.actions-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.ae-btn.is-dirty {
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+/* Signature Lines - Responsive Stretch & Auto-Wrap */
+.sig-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+/* Wide Single-Row Layout (stretches to fill 100% panel width!) */
+.sig-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.sig-row-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sig-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.sig-lbl {
+    width: 44px;
+    flex-shrink: 0;
+    color: #c8c8c8;
+    font-size: 12px;
+}
+
+.sig-txt {
+    flex: 1;
+    min-width: 90px;
+}
+
+.sig-sz-lbl {
+    color: #c8c8c8;
+    flex-shrink: 0;
+}
+
+.sig-sz {
+    width: 40px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* Narrow Panel Mode: wraps controls neatly before anything clips */
+@media (max-width: 519px) {
+    .sig-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #2f2f2f;
+    }
+    .sig-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .sig-lbl {
+        width: 26px;
+    }
+    .sig-row-meta {
+        padding-left: 31px;
+        flex-wrap: wrap;
+    }
+    .ae-font-btn {
+        flex: 1;
+        min-width: 96px;
+        width: auto;
+    }
+}
+
+/* Form Rows (Layout & Spacing, Animation Timing) - stretch to fill width cleanly */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-lbl {
+    width: 130px;
+    flex-shrink: 0;
+    color: #c8c8c8;
+}
+
+.form-ctrl {
+    flex: 1;
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.form-ctrl .ae-input,
+.form-ctrl .ae-select {
+    width: 100%;
+}
+
+/* Generic Layer Inspector */
+.gen-card {
+    border: 1px solid #353535;
+    border-radius: 3px;
+    padding: 8px 6px 6px 6px;
+    margin-top: 8px;
+    position: relative;
+    background: #222;
+}
+.gen-card-title {
+    font-size: 11px;
+    color: #aaa;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.hint-text {
+    color: var(--text-muted);
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+/* In-Panel Modal (explicit top/right/bottom/left for Chromium 74 / AE 2020 compatibility) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 9999;
+}
+.modal-box {
+    width: 100%;
+    max-width: 360px;
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: #2b2b2b;
+    border: 1px solid #4c4c4c;
+    border-radius: 4px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+.modal-box-font {
+    max-width: 330px;
+}
+.modal-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f0f0f0;
+    flex-shrink: 0;
+}
+.modal-message {
+    font-size: 12px;
+    color: #cccccc;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    user-select: text;
+    overflow-y: auto;
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* Font Picker Modal List */
+.font-search {
+    width: 100%;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+}
+.font-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    flex-shrink: 0;
+}
+.font-fam-list {
+    height: 155px;
+    min-height: 75px;
+    max-height: 175px;
+    flex: 1;
+    overflow-y: auto;
+    background: var(--bg-input);
+    border: 1px solid var(--border-control);
+    border-radius: 2px;
+}
+.font-fam-item {
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.font-fam-item:hover {
+    background: #2e2e2e;
+}
+.font-fam-item.selected {
+    background: #245787;
+    color: #ffffff;
+}
+.font-weight-lbl {
+    width: 54px;
+    flex-shrink: 0;
+    color: #c8c8c8;
+}
